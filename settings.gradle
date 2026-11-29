@@ -1,0 +1,2 @@
+rootProject.name = 'ecommerce-ignite-kafka'
+include 'common', 'persistence', 'stock-service', 'loader', 'batch-consumer', 'data-importer'

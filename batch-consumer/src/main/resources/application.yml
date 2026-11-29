@@ -1,0 +1,18 @@
+shop:
+  topic: stock-events
+  batch:
+    cron: "0 0 2 * * *"   # tous les jours à 2h
+    run-on-start: false
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop
+    username: shop
+    password: shop
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.physical_naming_strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy

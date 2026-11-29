@@ -1,0 +1,6 @@
+dependencies {
+    compileOnly 'org.apache.ignite:ignite-core:2.17.0' // fourni par stock-service et loader seulement
+    api 'org.apache.kafka:kafka-clients'
+    api 'com.fasterxml.jackson.core:jackson-databind'
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}

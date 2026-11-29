@@ -1,0 +1,11 @@
+plugins { id 'org.springframework.boot' }
+
+dependencies {
+    implementation project(':common')
+    implementation 'org.apache.ignite:ignite-core:2.17.0'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.kafka:spring-kafka'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('bootRun') { jvmArgs rootProject.ext.igniteJvmArgs }

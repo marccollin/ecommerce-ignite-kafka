@@ -1,0 +1,20 @@
+server:
+  port: ${PORT:8080}
+
+ignite:
+  addresses: 127.0.0.1:47500..47509
+  instance-name: stock-service-${PORT:8080}
+
+shop:
+  topic: stock-events
+  relay-delay-ms: 200
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true

@@ -1,0 +1,10 @@
+plugins { id 'org.springframework.boot' }
+
+dependencies {
+    implementation project(':common')
+    implementation 'org.apache.ignite:ignite-core:2.17.0'
+    implementation project(':persistence')
+    implementation 'org.springframework.boot:spring-boot-starter'
+}
+
+tasks.named('bootRun') { jvmArgs rootProject.ext.igniteJvmArgs }

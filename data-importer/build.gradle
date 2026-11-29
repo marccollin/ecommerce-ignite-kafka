@@ -1,0 +1,7 @@
+plugins { id 'org.springframework.boot' }
+
+dependencies {
+    implementation project(':persistence')
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.apache.commons:commons-csv:1.12.0'
+}
