@@ -105,3 +105,9 @@ Chaque jour, un contrôle compare les ventes enregistrées, les paiements reçus
 - **Double écriture** : le stock et l'événement sont écrits dans la même transaction Ignite (pattern outbox). Un relais publie ensuite vers Kafka, au moins une fois. Les doublons sont éliminés par l'identifiant d'événement.
 - **Reprise** : les offsets Kafka sont sauvegardés en BD dans la même transaction que le stock. Si le batch échoue un vendredi soir, le prochain passage relit les mêmes messages (rétention Kafka de 7 jours).
 - **Mise en production** : activer la persistance native d'Ignite, sécuriser l'accès à `stock-service` (réseau privé et clé d'API), et gérer les retours et annulations.
+
+## Kafka : plusieurs brokers pour scaler et résister aux pannes
+- Le topic `stock-events` est découpé en **6 partitions**, réparties sur les brokers : plus il y a de brokers, plus le débit d'écriture total augmente.
+- Chaque partition est **copiée sur 3 brokers** (`replication-factor=3`). Avec `min.insync.replicas=2` et `acks=all` (utilisé par le relais), une vente n'est confirmée que si 2 copies l'ont reçue : la perte d'un broker n'entraîne ni perte ni arrêt.
+- `docker-compose.yml` démarre un cluster de 3 brokers (ports 9092, 9094, 9096) ; les applications se connectent aux trois.
+- Pour scaler la **lecture**, c'est le nombre de partitions qui compte. Le batch lit aujourd'hui toutes les partitions dans un seul processus ; avec de très gros volumes, on les lirait en parallèle.

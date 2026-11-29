@@ -6,7 +6,7 @@ shop:
 
 spring:
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: localhost:9092,localhost:9094,localhost:9096
   datasource:
     url: jdbc:postgresql://localhost:5432/shop
     username: shop

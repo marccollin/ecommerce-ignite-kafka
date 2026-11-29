@@ -25,7 +25,7 @@ le prochain run relit les mêmes messages (rétention Kafka 7 jours).
 
 ## Essai local
 ```
-docker compose up -d
+docker compose up -d   # Postgres + cluster Kafka de 3 brokers
 ./gradlew build -x test
 java -jar batch-consumer/build/libs/batch-consumer-0.1.0.jar --shop.batch.run-on-start=true   # crée le schéma
 docker compose exec postgres psql -U shop -d shop -c "insert into product_stock values ('SKU-1',1000)"
